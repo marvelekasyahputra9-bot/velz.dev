@@ -1,61 +1,248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blynk Web Dashboard - L1 & L2</title>
-    <!-- Memanggil file CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5e6dc">
+  <meta name="description" content="A little love story for Brilian — sebuah cerita kecil dari hati.">
+  <title>A Little Love Story for Brilian ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <audio id="bgMusic" src="assets/audio/music.mp3" loop preload="metadata" playsinline></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar atau jeda musik" title="Musik">♫</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <header>
-        <div class="header-title">
-            <h1>WEB DASHBOARD IOT</h1>
-            <p>Relay & LED Control</p>
-        </div>
-        <div class="status-badge">
-            <div class="dot"></div> Terhubung ke Blynk
-        </div>
-    </header>
+  <main class="site-wrap">
+    <div class="paper-shell">
+      <div class="paper-edge" aria-hidden="true"></div>
+      <div class="page-turn-overlay" id="pageTurnOverlay" aria-hidden="true"></div>
+      <header class="site-topline">
+        <span>FOR YOU, ALWAYS.</span>
+        <span class="top-heart" aria-hidden="true">♥</span>
+      </header>
 
-    <div class="dashboard-grid">
-        <!-- WIDGET L1 (RELAY - V0) -->
-        <div class="card" id="card-L1">
-            <div class="card-header">
-                <span class="card-title">L1 (Relay)</span>
-                <span class="card-icon">🔌</span>
-            </div>
-            <div class="btn-group">
-                <!-- Mengirim nilai 0 untuk ON (Active LOW) -->
-                <button class="btn" id="btn-L1-on" onclick="controlBlynk(0, 0)">OFF</button>
-                <!-- Mengirim nilai 1 untuk OFF -->
-                <button class="btn" id="btn-L1-off" onclick="controlBlynk(0, 1)">ON</button>
-            </div>
+      <!-- 01 — Opening quote -->
+      <section class="page page-quote active" data-page="0" aria-labelledby="quote-title">
+        <div class="quote-sparkle" aria-hidden="true">♡</div>
+        <p class="eyebrow">A SMALL NOTE BEFORE THE STORY</p>
+        <h1 id="quote-title">Kalau ingin menyampaikan perasaan,<br>jangan cuma bilang <em>“aku suka kamu.”</em></h1>
+        <p class="quote-subtitle">Kadang, ada banyak hal yang ingin diceritakan agar seseorang tahu betapa berartinya dia.</p>
+        <div class="pet-mascot pet-mascot-top" aria-hidden="true">
+          <img src="assets/images/mascot-puppy.webp" alt="">
+        </div>
+        <div class="pet-mascot pet-mascot-bottom" aria-hidden="true">
+          <img src="assets/images/mascot-puppy.webp" alt="">
+        </div>
+        <button class="primary-button" type="button" data-go="1">Lihat cerita ini <span aria-hidden="true">↗</span></button>
+        <p class="tiny-note">a little courage, a lot of feelings.</p>
+      </section>
+
+      <!-- 02 — A Little Love Story -->
+      <section class="page page-story" data-page="1" aria-labelledby="story-title">
+        <p class="story-index">NO. 001 <span>♡</span> A LITTLE LOVE STORY</p>
+        <div class="hero-photo polaroid hero-polaroid">
+          <img src="assets/images/01-opening-story.webp" alt="Foto potret dengan atasan merah muda dan boneka teddy bear">
+          <span class="tape tape-top" aria-hidden="true"></span>
+        </div>
+        <div class="story-card">
+          <p class="eyebrow">A LITTLE LOVE STORY</p>
+          <h2 id="story-title">For <em>Brilian</em></h2>
+          <p class="story-lead">There's something that I would like to say...</p>
+          <p class="story-copy">Sebuah cerita kecil tentang seseorang yang perlahan menjadi istimewa, dan perasaan yang akhirnya ingin aku sampaikan.</p>
+          <p class="story-signature">for Brilian, with sincerity ♡</p>
+        </div>
+        <div class="page-actions centered-actions">
+          <button class="primary-button" type="button" data-go="2">Open the story <span>♡</span></button>
+        </div>
+        <p class="page-count">01 — 06</p>
+      </section>
+
+      <!-- 03 — The Beginning of Us: two photos -->
+      <section class="page page-beginning" data-page="2" aria-labelledby="beginning-title">
+        <div class="chapter-label">CHAPTER 01 / AWAL CERITA</div>
+        <div class="chapter-heading">
+          <h2 id="beginning-title">The Beginning of <em>Us</em> ♡</h2>
+          <p>Somewhere, our story began...</p>
+        </div>
+        <div class="beginning-layout">
+          <div class="photo-pair">
+            <figure class="polaroid tilt-left">
+              <span class="tape" aria-hidden="true"></span>
+              <img src="assets/images/02-beginning-beach.webp" alt="Foto potret dengan kemeja garis-garis">
+              <figcaption>A beautiful beginning ♡</figcaption>
+            </figure>
+            <figure class="polaroid tilt-right">
+              <span class="tape" aria-hidden="true"></span>
+              <img src="assets/images/03-beginning-forest.webp" alt="Foto cermin dengan kaus gelap">
+              <figcaption>A story to remember ♡</figcaption>
+            </figure>
+          </div>
+          <div class="beginning-copy">
+            <p class="script-greeting">Brilian,</p>
+            <p>Aku tidak tahu apakah perkenalan sederhana itu akan menjadi sesuatu yang istimewa. Awalnya mungkin hanya percakapan biasa, tetapi perlahan aku menemukan alasan untuk ingin mengenalmu lebih jauh.</p>
+            <p>Aku mulai ingin tahu tentang harimu, hal-hal kecil yang membuatmu tersenyum, dan cerita-cerita yang ingin kamu bagikan.</p>
+            <p class="highlight-line">Mungkin ini baru permulaan, tetapi aku berharap bukan sekadar persinggahan. ♡</p>
+          </div>
+        </div>
+        <div class="page-navigation centered-navigation">
+          <span class="page-count">02 — 06</span>
+          <div class="nav-controls">
+            <button class="nav-button" type="button" data-prev>Sebelumnya</button>
+            <button class="nav-button nav-next" type="button" data-next>Berikutnya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — 3 Reasons Why: one photo only -->
+      <section class="page page-reasons" data-page="3" aria-labelledby="reasons-title">
+        <div class="chapter-label">CHAPTER 02 / KENAPA KAMU</div>
+        <h2 id="reasons-title" class="section-title">3 Reasons <em>Why</em> ♡</h2>
+        <div class="reasons-layout">
+          <div class="reason-list">
+            <article class="reason-strip reason-pink"><span class="reason-number">01</span><p>Di setiap telepon, caramu mendengarkan membuatku merasa bahwa ceritaku selalu berarti.</p></article>
+            <article class="reason-strip reason-mint"><span class="reason-number">02</span><p>Di hari terberatku, percakapan sederhana denganmu selalu mampu menghadirkan senyum.</p></article>
+            <article class="reason-strip reason-yellow"><span class="reason-number">03</span><p>Meski hanya lewat kata, denganmu aku merasa nyaman menjadi diriku sendiri.</p></article>
+          </div>
+          <figure class="polaroid reason-photo">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/images/04-three-reasons-lake.webp" alt="Foto selfie dengan pose tangan di bawah dagu">
+            <figcaption>Little things that mean so much. ♡</figcaption>
+          </figure>
+        </div>
+        <p class="reason-closer">“Without realizing it, the smallest things about you found the biggest place in my heart.”</p>
+        <div class="page-navigation centered-navigation">
+          <span class="page-count">03 — 06</span>
+          <div class="nav-controls">
+            <button class="nav-button" type="button" data-prev>Sebelumnya</button>
+            <button class="nav-button nav-next" type="button" data-next>Berikutnya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — Letter -->
+      <section class="page page-letter" data-page="4" aria-labelledby="letter-title">
+        <div class="chapter-label">CHAPTER 03 / DARI HATI</div>
+        <h2 id="letter-title" class="section-title letter-title">Some feelings are too beautiful<br>to keep hidden. <span>♡</span></h2>
+        <article class="letter-paper">
+          <p class="letter-dear">Dear Brilian,</p>
+          <p>Jujur, aku tidak tahu sejak kapan perasaan ini mulai tumbuh. Namun, semakin aku mengenalmu, semakin aku menyadari bahwa kehadiranmu punya arti tersendiri dalam hari-hariku.</p>
+          <p>Hal-hal sederhana seperti mendengar ceritamu, berbicara denganmu, dan mengingat percakapan kecil kita sering kali menjadi bagian yang membuat hariku terasa lebih baik.</p>
+          <p>Aku sungguh ingin mengenalmu lebih jauh, mengetahui lebih banyak tentang dirimu, dan melihat apakah kita bisa membangun sesuatu yang indah bersama.</p>
+          <p>Aku tidak tahu bagaimana perasaanmu terhadapku, tetapi setidaknya hari ini aku ingin memberanikan diri untuk jujur. Aku menyukaimu, Brilian. Dan aku ingin mencoba melangkah lebih dekat, tanpa terburu-buru.</p>
+          <p class="letter-signoff">With all my sincerity,<br><strong>Someone who likes you ♡</strong></p>
+        </article>
+        <div class="page-navigation centered-navigation">
+          <span class="page-count">04 — 06</span>
+          <div class="nav-controls">
+            <button class="nav-button" type="button" data-prev>Sebelumnya</button>
+            <button class="nav-button nav-next" type="button" data-next>Berikutnya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 — Puzzle gift: drag the pieces from the tray into the empty spaces -->
+      <section class="page page-puzzle" data-page="5" aria-labelledby="puzzle-title">
+        <div class="chapter-label">A LITTLE GIFT FOR YOU</div>
+        <h2 id="puzzle-title" class="section-title">Complete the picture,<br>then open your little gift.</h2>
+        <p class="puzzle-instruction">Seret potongan foto di bawah ke bagian yang kosong. Di HP, ketuk potongan lalu ketuk ruang kosongnya.</p>
+
+        <div class="puzzle-frame">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="puzzle-board" id="puzzleBoard" aria-label="Potret dengan tiga bagian puzzle yang masih kosong">
+            <img class="puzzle-board-image" src="assets/images/05-puzzle-lavender.webp" alt="Foto potret yang harus dilengkapi menjadi satu gambar utuh">
+            <button class="puzzle-slot" type="button" data-slot="0" aria-label="Ruang kosong puzzle pertama"><span>01</span></button>
+            <button class="puzzle-slot" type="button" data-slot="1" aria-label="Ruang kosong puzzle kedua"><span>02</span></button>
+            <button class="puzzle-slot" type="button" data-slot="2" aria-label="Ruang kosong puzzle ketiga"><span>03</span></button>
+          </div>
         </div>
 
-        <!-- WIDGET L2 (LED ESP8266 - V1) -->
-        <div class="card" id="card-L2">
-            <div class="card-header">
-                <span class="card-title">L2 (LED)</span>
-                <span class="card-icon">💡</span>
-            </div>
-            <div class="btn-group">
-                <!-- Mengirim nilai 0 untuk ON (Active LOW) -->
-                <button class="btn" id="btn-L2-on" onclick="controlBlynk(1, 0)">OFF</button>
-                <!-- Mengirim nilai 1 untuk OFF -->
-                <button class="btn" id="btn-L2-off" onclick="controlBlynk(1, 1)">ON</button>
-            </div>
+        <p class="handwritten puzzle-caption">one photo, one little secret</p>
+        <div class="puzzle-tray-wrap">
+          <div class="puzzle-tray-heading">
+            <span>PIECES TO PLACE</span>
+            <span id="puzzlePieceCount">0 / 3 placed</span>
+          </div>
+          <div class="puzzle-tray" id="puzzleTray" aria-label="Potongan foto yang dapat dipindahkan">
+            <button class="puzzle-loose-piece" type="button" draggable="true" data-piece="0" aria-label="Potongan foto pertama"></button>
+            <button class="puzzle-loose-piece" type="button" draggable="true" data-piece="1" aria-label="Potongan foto kedua"></button>
+            <button class="puzzle-loose-piece" type="button" draggable="true" data-piece="2" aria-label="Potongan foto ketiga"></button>
+          </div>
         </div>
+        <div class="puzzle-status" id="puzzleStatus" aria-live="polite">Masukkan ketiga potongan ke ruang yang sesuai.</div>
+        <div class="puzzle-controls">
+          <button class="text-button" id="shufflePuzzle" type="button">↻ Acak ulang</button>
+        </div>
+        <div class="page-navigation centered-navigation">
+          <span class="page-count">05 — 06</span>
+          <div class="nav-controls">
+            <button class="nav-button" type="button" data-prev>Sebelumnya</button>
+            <button class="nav-button nav-next" id="puzzleNextButton" type="button" data-next disabled>Berikutnya</button>
+          </div>
+        </div>
+      </section>
 
-        <!-- TERMINAL LOG -->
-        <div class="terminal" id="terminal">
-            <div class="terminal-line info">[SISTEM] Menghubungkan ke Blynk Cloud API...</div>
-            <div class="terminal-line">[SISTEM] Mode Active LOW terdeteksi. Menunggu perintah...</div>
+      <!-- 07 — Final question -->
+      <section class="page page-question" data-page="6" aria-labelledby="question-title">
+        <div class="chapter-label">THE FINAL PANEL</div>
+        <div class="question-paper">
+          <p class="question-whisper">okay, deep breath... ♡</p>
+          <h2 id="question-title">Brilian,<br>would you like to be<br>my girlfriend?</h2>
+          <p class="question-signature">— Someone who likes you</p>
+          <div class="answer-actions">
+            <button class="yes-button" id="yesButton" type="button">Iyaaa ♡</button>
+            <button class="not-yet-button" id="notYetButton" type="button">Belum</button>
+          </div>
+          <p class="answer-hint" id="answerHint">Choose your answer ♡</p>
         </div>
+        <div class="page-navigation centered-navigation">
+          <span class="page-count">06 — 06</span>
+          <div class="nav-controls">
+            <button class="nav-button" type="button" data-prev>← Sebelumnya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 — End / answer card -->
+      <section class="page page-answer" data-page="7" aria-labelledby="answer-title">
+        <div class="chapter-label">THE END... OR THE BEGINNING? ♡</div>
+        <div class="answer-card" id="answerCard">
+          <div class="answer-card-photo polaroid">
+            <img src="assets/images/06-answer-starry-night.webp" alt="Foto potret dengan atasan merah muda">
+            <figcaption>our little beginning ♡</figcaption>
+          </div>
+          <div class="answer-card-copy">
+            <p class="eyebrow">A LITTLE ANSWER</p>
+            <h2 id="answer-title">Yeay! <span>♡</span></h2>
+            <p class="thanks-line">Terima kasih, Brilian!</p>
+            <p>Aku senang kamu mau memberi kesempatan untuk kita saling mengenal lebih dekat.</p>
+            <p>Semoga ini menjadi awal dari cerita indah kita bersama, dengan lebih banyak cerita, tawa, dan waktu yang bisa kita bagi.</p>
+            <p class="answer-card-sign">one step at a time ♡</p>
+          </div>
+        </div>
+        <div class="end-actions">
+          <button class="secondary-button" id="downloadCard" type="button">↓ Download Card</button>
+          <button class="secondary-button" id="shareCard" type="button">↗ Share Card</button>
+          <button class="text-button reread-button" id="readAgain" type="button">↻ Read Again</button>
+        </div>
+        <p class="page-count">MADE WITH ♡ FOR BRILIAN</p>
+      </section>
+
+      <footer class="site-footer">A LITTLE LOVE STORY · MADE WITH ♡</footer>
     </div>
+  </main>
 
-    <!-- Memanggil file JavaScript di akhir body -->
-    <script src="script.js"></script>
+  <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="loading-note">
+      <div class="envelope-icon">♡</div>
+      <p>Menyiapkan cerita<br>untuk Brilian...</p>
+      <div class="loading-track"><span id="loadingProgress"></span></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
